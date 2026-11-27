@@ -1,1 +1,9 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Samuka Cloud</title><style>body{background:#17191e;color:white;font:16px system-ui;padding:24px}button{padding:12px;margin:5px;border-radius:8px}pre{white-space:pre-wrap}</style><h1>Samuka Cloud</h1><p>Conecte o Google pelo painel Samuka. Mantenha esta aba aberta durante o teste.</p><script src="https://accounts.google.com/gsi/client" async defer></script></html>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Samuka Cloud</title><style>body{background:#17191e;color:white;font:16px system-ui;padding:24px}button{padding:12px;margin:5px;border-radius:8px}pre{white-space:pre-wrap}</style><h1>Samuka Cloud</h1><p id="oauth-status">Carregando biblioteca Google...</p><script>
+let access='',client;
+const status=document.getElementById('oauth-status');
+function emit(data){window.dispatchEvent(new CustomEvent('samuka-oauth-result',{detail:JSON.stringify(data)}))}
+function fail(msg){status.textContent=msg;emit({error:msg})}
+window.addEventListener('samuka-oauth-connect',()=>{if(!client){fail('Biblioteca Google indisponível');return}try{client.requestAccessToken({prompt:'consent'})}catch(e){fail(e.message)}});
+window.addEventListener('samuka-oauth-disconnect',()=>{if(access&&window.google)google.accounts.oauth2.revoke(access,()=>{});access='';status.textContent='Desconectado'});
+function ready(){try{client=google.accounts.oauth2.initTokenClient({client_id:'284735647572-4ege14q6ghss2a0fqlrr0u8852kk6gnh.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/drive',callback:r=>{if(r.error){fail(r.error);return}access=r.access_token;status.textContent='Google conectado';emit({access_token:access})},error_callback:e=>fail(e.type||'Erro OAuth')});status.textContent='Biblioteca Google pronta. Pressione Conectar Google.'}catch(e){fail(e.message)}}
+</script><script src="https://accounts.google.com/gsi/client" async onload="ready()" onerror="fail('Falha ao carregar biblioteca Google')"></script></html>
