@@ -1,0 +1,18 @@
+RC1 experimental — auditoria local do Alpha 15 (18 arquivos).
+Correções: referência Playwright; duração importada; consulta de marcador remoto antes de publicar/refazer e durante sincronização; Worker ignora arquivados e UUID inválido, verifica ID do retry. Nenhuma alteração remota.
+1: extração direta/DOM; Safari e fallback automático pendentes.
+2: somente diagnóstico, envio/captura nativos ausentes.
+3: ferramenta local manual; Whisper/yt-dlp reais não testados.
+4: checkpoints existentes; concorrência e reabertura não homologadas.
+5: ficha local; Estúdio e verificação de links pendentes.
+6: validador unitário; FFprobe real pendente.
+7: progresso Cloud; sincronização Estúdio pendente.
+8: retry por nome/tamanho; Drive real e concorrência pendentes.
+9: biblioteca independente, importação manual.
+10: nomes/pastas determinísticos; rclone real pendente.
+11: CSV LosslessCut; importação e revisão real pendentes.
+12: JSON/CSV; OTIO não implementado.
+13: Ollama manual, resposta simulada; modelo real não testado.
+14: 76 cenários unitários anteriores passaram; Playwright bloqueado por ERR_BLOCKED_BY_ADMINISTRATOR na navegação simulada. Não é teste Safari.
+15: marcadores remotos reforçados; Estúdio/Conteúdo não integrados, recuperação real pendente.
+Não homologado. Não instalar em produção antes de testar em fila isolada. Nenhum vídeo acessado ou excluído. CMD/PowerShell não executados. Não houve teste de ponta a ponta.
